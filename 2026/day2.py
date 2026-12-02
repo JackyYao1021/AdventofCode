@@ -11,7 +11,7 @@ def solve_part1():
     idx = 0
     ans = 0
     while idx < n-1:
-        ans += ((MAP[lines[idx+1]] - MAP[lines[idx]]) % 6) if (MAP[lines[idx+1]] - MAP[lines[idx]]) % 6 != 0 else 6 
+        ans += (MAP[lines[idx+1]] - MAP[lines[idx]]-1) % 6 + 1
         idx += 1
     print(ans)
         
@@ -24,7 +24,7 @@ def solve_part2():
     seq = "rvbgyo"
     ans = 0
     for c in seq:
-        ans += ((counter[c] - 1) * 6) if counter[c] > 0 else 0
+        ans += (max(0, (counter[c] - 1)) * 6)
     prev = "r"
     for c in seq:
         if counter[c] > 0:
