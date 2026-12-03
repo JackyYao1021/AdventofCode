@@ -41,10 +41,8 @@ def solve_part2():
     ans = 0
     for x1 in range(n):
         for y1 in range(m):
-            for x2 in range(n):
-                for y2 in range(m):
-                    if x1 == x2 and y1 == y2:
-                        continue
+            for x2 in range(x1, n):
+                for y2 in range(y1+1, m):
                     if grid[x1][y1] and grid[x2][y2]:
                         x1, y1 = x1, y1
                         x2, y2 = x2, y2
@@ -58,7 +56,7 @@ def solve_part2():
                             if grid[x3][y3] and grid[x4][y4]:
                                 ans += 1
             
-    print(ans // 4)
+    print(ans)
 
 solve_part1()
 solve_part2()
